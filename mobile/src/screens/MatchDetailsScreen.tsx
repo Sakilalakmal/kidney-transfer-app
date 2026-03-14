@@ -1,15 +1,14 @@
 import { StyleSheet, Text, View } from "react-native";
-import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { ScreenContainer } from "../components/ScreenContainer";
 import { StatusBadge } from "../components/StatusBadge";
-import type { AppStackParamList } from "../navigation/AppNavigator";
+import type { MatchItem } from "../types/api";
 
-type Props = NativeStackScreenProps<AppStackParamList, "MatchDetails">;
+type Props = {
+  match: MatchItem;
+};
 
-export const MatchDetailsScreen = ({ route }: Props) => {
-  const { match } = route.params;
-
+export const MatchDetailsScreen = ({ match }: Props) => {
   return (
     <ScreenContainer>
       <View style={styles.hero}>
@@ -89,4 +88,3 @@ const styles = StyleSheet.create({
     color: "#355349",
   },
 });
-

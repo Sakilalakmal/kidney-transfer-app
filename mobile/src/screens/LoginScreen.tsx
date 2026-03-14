@@ -1,24 +1,24 @@
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { getErrorMessage } from "../api/client";
 import { authApi } from "../api/services";
 import { AppButton } from "../components/AppButton";
 import { FormField } from "../components/FormField";
 import { ScreenContainer } from "../components/ScreenContainer";
-import type { AuthStackParamList } from "../navigation/AppNavigator";
 import { useAuthStore } from "../store/authStore";
 
-type Props = NativeStackScreenProps<AuthStackParamList, "Login">;
+type Props = {
+  onShowRegister: () => void;
+};
 
 type LoginValues = {
   email: string;
   password: string;
 };
 
-export const LoginScreen = ({ navigation }: Props) => {
+export const LoginScreen = ({ onShowRegister }: Props) => {
   const setSession = useAuthStore((state) => state.setSession);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -85,10 +85,7 @@ export const LoginScreen = ({ navigation }: Props) => {
         <AppButton loading={loading} onPress={submit} title="Login" />
       </View>
 
-      <Pressable
-        onPress={() => navigation.navigate("Register")}
-        style={styles.linkWrap}
-      >
+      <Pressable onPress={onShowRegister} style={styles.linkWrap}>
         <Text style={styles.link}>Create a new account</Text>
       </Pressable>
     </ScreenContainer>
