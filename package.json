@@ -1,0 +1,15 @@
+{
+  "name": "kidney-app-test",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "backend",
+    "mobile"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:mobile": "npm --workspace mobile run start",
+    "typecheck": "npm --workspace backend run typecheck"
+  }
+}
+
