@@ -1,20 +1,18 @@
 import { useEffect, useState } from "react";
-import { useIsFocused } from "@react-navigation/native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { getErrorMessage } from "../api/client";
 import { matchApi } from "../api/services";
 import { AppButton } from "../components/AppButton";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { StatusBadge } from "../components/StatusBadge";
-import type { AppStackParamList } from "../navigation/AppNavigator";
 import type { MatchItem } from "../types/api";
 
-type Props = NativeStackScreenProps<AppStackParamList, "Matches">;
+type Props = {
+  onOpenMatchDetails: (match: MatchItem) => void;
+};
 
-export const MatchesScreen = ({ navigation }: Props) => {
-  const isFocused = useIsFocused();
+export const MatchesScreen = ({ onOpenMatchDetails }: Props) => {
   const [matches, setMatches] = useState<MatchItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [generating, setGenerating] = useState(false);
@@ -35,10 +33,8 @@ export const MatchesScreen = ({ navigation }: Props) => {
   };
 
   useEffect(() => {
-    if (isFocused) {
-      void loadMatches();
-    }
-  }, [isFocused]);
+    void loadMatches();
+  }, []);
 
   const generateMatches = async () => {
     setGenerating(true);
@@ -81,7 +77,7 @@ export const MatchesScreen = ({ navigation }: Props) => {
       {matches.map((match, index) => (
         <Pressable
           key={`${match.id ?? "generated"}-${index}`}
-          onPress={() => navigation.navigate("MatchDetails", { match })}
+          onPress={() => onOpenMatchDetails(match)}
           style={styles.card}
         >
           <View style={styles.cardTop}>

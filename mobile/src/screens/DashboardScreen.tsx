@@ -1,19 +1,23 @@
 import { useEffect, useState } from "react";
-import { useIsFocused } from "@react-navigation/native";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
-import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { donorProfileApi, recipientProfileApi } from "../api/services";
 import { AppButton } from "../components/AppButton";
 import { ScreenContainer } from "../components/ScreenContainer";
-import type { AppStackParamList } from "../navigation/AppNavigator";
 import { useAuthStore } from "../store/authStore";
 
-type Props = NativeStackScreenProps<AppStackParamList, "Dashboard">;
+type Props = {
+  onOpenProfile: () => void;
+  onOpenMatches: () => void;
+  onOpenSettings: () => void;
+};
 
-export const DashboardScreen = ({ navigation }: Props) => {
+export const DashboardScreen = ({
+  onOpenMatches,
+  onOpenProfile,
+  onOpenSettings,
+}: Props) => {
   const user = useAuthStore((state) => state.user);
-  const isFocused = useIsFocused();
   const [profileState, setProfileState] = useState<"idle" | "loading" | "complete" | "missing">(
     "idle",
   );
@@ -50,10 +54,8 @@ export const DashboardScreen = ({ navigation }: Props) => {
       }
     };
 
-    if (isFocused) {
-      void loadProfile();
-    }
-  }, [isFocused, user]);
+    void loadProfile();
+  }, [user]);
 
   if (!user) {
     return null;
@@ -88,21 +90,11 @@ export const DashboardScreen = ({ navigation }: Props) => {
 
       <View style={styles.actions}>
         <AppButton
-          onPress={() =>
-            navigation.navigate(user.role === "donor" ? "DonorProfile" : "RecipientProfile")
-          }
+          onPress={onOpenProfile}
           title={profileState === "complete" ? "Edit Profile" : "Create Profile"}
         />
-        <AppButton
-          onPress={() => navigation.navigate("Matches")}
-          title="View Matches"
-          variant="secondary"
-        />
-        <AppButton
-          onPress={() => navigation.navigate("Settings")}
-          title="Settings"
-          variant="secondary"
-        />
+        <AppButton onPress={onOpenMatches} title="View Matches" variant="secondary" />
+        <AppButton onPress={onOpenSettings} title="Settings" variant="secondary" />
       </View>
     </ScreenContainer>
   );
@@ -155,4 +147,3 @@ const styles = StyleSheet.create({
     color: "#9E4A40",
   },
 });
-
