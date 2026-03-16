@@ -13,7 +13,8 @@ matchRouter.post("/generate", requireAuth, async (req: AuthenticatedRequest, res
   }
 
   try {
-    const matches = await generateMatchesForUser(req.user!.id, req.user!.role);
+    await generateMatchesForUser(req.user!.id, req.user!.role);
+    const matches = await listMatchesForUser(req.user!.id, req.user!.role);
 
     return res.json({
       message: "Matches generated successfully.",
